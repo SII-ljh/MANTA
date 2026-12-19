@@ -7,7 +7,7 @@
 </p>
 
 <p>
-  <a href="https://iclr.cc/"><img src="https://img.shields.io/badge/ICLR_2027-Accepted-1F5C99?style=flat-square" alt="ICLR 2027 Accepted"></a>
+  <a href="https://iclr.cc/"><img src="https://img.shields.io/badge/ICLR-2027-1F5C99?style=flat-square" alt="ICLR 2027"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.2+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2E7D32?style=flat-square" alt="License: Apache-2.0"></a>
