@@ -1,0 +1,58 @@
+{
+  "_note": "MANTA Stage 2: MRQA instruction tuning from the Stage-1 checkpoint. The decoder stays frozen, the encoder uses rank-128 LoRA on q_proj/v_proj, and the Elastic Allocator is trained with the all-k objective.",
+  "sft_training_config": {
+    "model_id": "meta-llama/Llama-3.2-1B",
+    "chunk_size": 512,
+    "total_batch_size": 16,
+    "batch_size_per_device": 1,
+    "device_count": 8,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 5e-05,
+    "max_grad_norm": 2.0,
+    "log_step": 100,
+    "save_step": 2000,
+    "lr_warmup_steps": 1000
+  },
+  "sft_task_config": {
+    "is_pretrain": false,
+    "is_sft": true,
+    "chunk_size": 512,
+    "mem_size": 32,
+    "compress_ratio": 16,
+    "task_type": "Compress",
+    "use_pe": true,
+    "use_lm_loss": true
+  },
+  "matryoshka_training_config": {
+    "stage": 2,
+    "use_matryoshka": true,
+    "matryoshka_ks": [1, 2, 4, 8, 16, 32],
+    "matryoshka_weights": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0],
+    "matryoshka_all_k": true,
+    "use_allocator": true,
+    "k_choices": [1, 2, 4, 8, 16, 32],
+    "eps_grid": [0.01, 0.05, 0.1, 0.2, 0.3],
+    "oracle_relative_eps": true,
+    "oracle_eps_floor": 0.001,
+    "oracle_context_mode": "selfref",
+    "allocator_warmup_skip": 0,
+    "allocator_ramp_steps": 3000,
+    "alpha_max": 1.0,
+    "allocator_hidden": 256,
+    "allocator_attn_heads": 4,
+    "allocator_d_layer_low": 4,
+    "allocator_eps_embed_dim": 64,
+    "allocator_pos_weight": 2.0,
+    "allocator_lr": null,
+    "total_steps": 20000,
+    "init_adapter_path": "SCRATCH",
+    "data_mode": "sft",
+    "ckpt_step_offset": 0
+  },
+  "data_config": {
+    "instruction_dataset_repo": "mrqa",
+    "samples_num": 320000,
+    "max_context_tokens": 6000,
+    "model_id": "meta-llama/Llama-3.2-1B"
+  }
+}
